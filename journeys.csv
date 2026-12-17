@@ -1,0 +1,79 @@
+origin,geoid,scenario,departure,branch,service,trip,board_at,ready,dep,alight_at,arr,meeting_platform
+flatlands,36047067200,base,07:45:00,scheduled,B46+,FB_D6-Weekday-SDon-046800_SBS46_729,UTICA AV/AVENUE N,07:47:07,07:48:00,UTICA AV/EASTERN PKWY,08:12:53,08:43:00
+flatlands,36047067200,base,07:45:00,scheduled,4,XL0S1-4-1106-S02_050150_4..N43X004,Crown Hts-Utica Av,08:19:55,08:21:30,Fulton St,08:43:00,08:43:00
+flatlands,36047067200,base,07:45:00,next direct train,B46+,FB_D6-Weekday-SDon-046800_SBS46_729,UTICA AV/AVENUE N,07:47:07,07:48:00,UTICA AV/EASTERN PKWY,08:12:53,08:48:30
+flatlands,36047067200,base,07:45:00,next direct train,4,XL0S1-4-1106-S02_050700_4..N06R,Crown Hts-Utica Av,08:19:55,08:27:00,Fulton St,08:48:30,08:48:30
+flatlands,36047067200,base,08:00:00,scheduled,B46,FB_D6-Weekday-SDon-048100_B46_411,UTICA AV/AVENUE N,08:02:08,08:05:00,UTICA AV/AVENUE H,08:11:00,08:57:30
+flatlands,36047067200,base,08:00:00,scheduled,B6,UP_D6-Weekday-SDon-047600_B36_418,AVENUE H/UTICA AV,08:12:06,08:12:36,GLENWOOD RD/NOSTRAND AV,08:22:00,08:57:30
+flatlands,36047067200,base,08:00:00,scheduled,5,AFA26GEN-5115-Weekday-00_050650_5..N46R,Flatbush Av-Brooklyn College,08:26:11,08:26:30,Fulton St,08:57:30,08:57:30
+flatlands,36047067200,base,08:00:00,next direct train,B46,FB_D6-Weekday-SDon-048100_B46_411,UTICA AV/AVENUE N,08:02:08,08:05:00,UTICA AV/AVENUE H,08:11:00,09:04:30
+flatlands,36047067200,base,08:00:00,next direct train,B6,UP_D6-Weekday-SDon-047600_B36_418,AVENUE H/UTICA AV,08:12:06,08:12:36,GLENWOOD RD/NOSTRAND AV,08:22:00,09:04:30
+flatlands,36047067200,base,08:00:00,next direct train,5,AFA26GEN-5115-Weekday-00_051350_5..N46R,Flatbush Av-Brooklyn College,08:26:11,08:33:30,Fulton St,09:04:30,09:04:30
+flatlands,36047067200,base,08:15:00,scheduled,B41,FB_D6-Weekday-SDon-049100_B41_245,AVENUE N/UTICA AV,08:18:03,08:20:23,FLATBUSH AV/E 31 ST,08:35:00,09:14:00
+flatlands,36047067200,base,08:15:00,scheduled,5,AFA26GEN-5115-Weekday-00_052300_5..N46R,Flatbush Av-Brooklyn College,08:38:57,08:43:00,Fulton St,09:14:00,09:14:00
+flatlands,36047067200,base,08:15:00,next direct train,B41,FB_D6-Weekday-SDon-049100_B41_245,AVENUE N/UTICA AV,08:18:03,08:20:23,FLATBUSH AV/E 31 ST,08:35:00,09:20:30
+flatlands,36047067200,base,08:15:00,next direct train,5,AFA26GEN-5115-Weekday-00_053000_5..N46R,Flatbush Av-Brooklyn College,08:38:57,08:50:00,Fulton St,09:20:30,09:20:30
+flatlands,36047067200,base,08:30:00,scheduled,B46+,FB_D6-Weekday-SDon-051000_SBS46_719,UTICA AV/AVENUE N,08:32:07,08:34:00,UTICA AV/EASTERN PKWY,08:56:16,09:24:00
+flatlands,36047067200,base,08:30:00,scheduled,4,XL0S1-4-1106-S02_054350_4..N06R,Crown Hts-Utica Av,09:03:18,09:03:30,Fulton St,09:24:00,09:24:00
+flatlands,36047067200,base,08:30:00,next direct train,B46+,FB_D6-Weekday-SDon-051000_SBS46_719,UTICA AV/AVENUE N,08:32:07,08:34:00,UTICA AV/EASTERN PKWY,08:56:16,09:29:30
+flatlands,36047067200,base,08:30:00,next direct train,4,XL0S1-4-1106-S02_054950_4..N06R,Crown Hts-Utica Av,09:03:18,09:09:30,Fulton St,09:29:30,09:29:30
+homecrest,36047055400,base,07:45:00,scheduled,B,BFA26GEN-B088-Weekday-00_046600_B..N65R,Kings Hwy,07:50:46,07:52:00,Atlantic Av-Barclays Ctr,08:07:00,08:24:00
+homecrest,36047055400,base,07:45:00,scheduled,4,XL0S1-4-1106-S02_048250_4..N06R,Atlantic Av-Barclays Ctr,08:10:00,08:12:30,Fulton St,08:24:00,08:24:00
+homecrest,36047055400,base,08:00:00,scheduled,B,BFA26GEN-B088-Weekday-00_048400_B..N65R,Kings Hwy,08:05:46,08:10:00,Atlantic Av-Barclays Ctr,08:25:00,08:39:30
+homecrest,36047055400,base,08:00:00,scheduled,5,AFA26GEN-5115-Weekday-00_048800_5..N46R,Atlantic Av-Barclays Ctr,08:28:00,08:28:00,Fulton St,08:39:30,08:39:30
+homecrest,36047055400,base,08:15:00,scheduled,B,BFA26GEN-B088-Weekday-00_049700_B..N66R,Kings Hwy,08:20:46,08:23:00,Atlantic Av-Barclays Ctr,08:38:00,08:52:30
+homecrest,36047055400,base,08:15:00,scheduled,4,XL0S1-4-1106-S02_051100_4..N43X004,Atlantic Av-Barclays Ctr,08:41:00,08:41:00,Fulton St,08:52:30,08:52:30
+homecrest,36047055400,base,08:30:00,scheduled,B,BFA26GEN-B088-Weekday-00_051050_B..N66R,Kings Hwy,08:35:46,08:36:30,Atlantic Av-Barclays Ctr,08:51:00,09:07:00
+homecrest,36047055400,base,08:30:00,scheduled,4,XL0S1-4-1106-S02_052550_4..N06R,Atlantic Av-Barclays Ctr,08:54:00,08:55:30,Fulton St,09:07:00,09:07:00
+flatlands,36047067200,A,07:45:00,scheduled,BRT,proposed,Av N,07:48:50,07:53:27,Fulton St,08:12:45,08:36:30
+flatlands,36047067200,A,07:45:00,scheduled,A,BFA26GEN-A087-Weekday-00_045500_A..N55R,Utica Av,08:17:03,08:18:00,Fulton St,08:33:30,08:36:30
+flatlands,36047067200,A,08:00:00,scheduled,BRT,proposed,Av N,08:03:50,08:08:27,Fulton St,08:27:45,08:52:00
+flatlands,36047067200,A,08:00:00,scheduled,A,BFA26GEN-A087-Weekday-00_047000_A..N82R,Utica Av,08:32:03,08:33:00,Fulton St,08:49:00,08:52:00
+flatlands,36047067200,A,08:15:00,scheduled,BRT,proposed,Av N,08:18:50,08:23:27,Eastern Pkwy,08:39:09,09:10:00
+flatlands,36047067200,A,08:15:00,scheduled,4,XL0S1-4-1106-S02_052850_4..N43X004,Crown Hts-Utica Av,08:46:57,08:48:30,Fulton St,09:10:00,09:10:00
+flatlands,36047067200,A,08:15:00,next direct train,BRT,proposed,Av N,08:18:50,08:23:27,Eastern Pkwy,08:39:09,09:16:00
+flatlands,36047067200,A,08:15:00,next direct train,4,XL0S1-4-1106-S02_053500_4..N06R,Crown Hts-Utica Av,08:46:57,08:55:00,Fulton St,09:16:00,09:16:00
+flatlands,36047067200,A,08:30:00,scheduled,BRT,proposed,Av N,08:33:50,08:38:27,Fulton St,08:57:45,09:22:00
+flatlands,36047067200,A,08:30:00,scheduled,A,BFA26GEN-A087-Weekday-00_052400_A..N54R,Utica Av,09:02:03,09:04:00,Fulton St,09:19:00,09:22:00
+homecrest,36047055400,A,07:45:00,scheduled,B,BFA26GEN-B088-Weekday-00_046600_B..N65R,Kings Hwy,07:50:46,07:52:00,Atlantic Av-Barclays Ctr,08:07:00,08:24:00
+homecrest,36047055400,A,07:45:00,scheduled,4,XL0S1-4-1106-S02_048250_4..N06R,Atlantic Av-Barclays Ctr,08:10:00,08:12:30,Fulton St,08:24:00,08:24:00
+homecrest,36047055400,A,08:00:00,scheduled,B,BFA26GEN-B088-Weekday-00_048400_B..N65R,Kings Hwy,08:05:46,08:10:00,Atlantic Av-Barclays Ctr,08:25:00,08:39:30
+homecrest,36047055400,A,08:00:00,scheduled,5,AFA26GEN-5115-Weekday-00_048800_5..N46R,Atlantic Av-Barclays Ctr,08:28:00,08:28:00,Fulton St,08:39:30,08:39:30
+homecrest,36047055400,A,08:15:00,scheduled,B,BFA26GEN-B088-Weekday-00_049700_B..N66R,Kings Hwy,08:20:46,08:23:00,Atlantic Av-Barclays Ctr,08:38:00,08:52:30
+homecrest,36047055400,A,08:15:00,scheduled,4,XL0S1-4-1106-S02_051100_4..N43X004,Atlantic Av-Barclays Ctr,08:41:00,08:41:00,Fulton St,08:52:30,08:52:30
+homecrest,36047055400,A,08:30:00,scheduled,B,BFA26GEN-B088-Weekday-00_051050_B..N66R,Kings Hwy,08:35:46,08:36:30,Atlantic Av-Barclays Ctr,08:51:00,09:07:00
+homecrest,36047055400,A,08:30:00,scheduled,4,XL0S1-4-1106-S02_052550_4..N06R,Atlantic Av-Barclays Ctr,08:54:00,08:55:30,Fulton St,09:07:00,09:07:00
+flatlands,36047067200,B,07:45:00,scheduled,4,XL0S1-4-1106-S02_048250_4..N06R,Av N,07:50:20,07:52:40,Fulton St,08:24:00,08:24:00
+flatlands,36047067200,B,08:00:00,scheduled,4,XL0S1-4-1106-S02_049600_4..N06R,Av N,08:05:20,08:06:10,Fulton St,08:37:30,08:37:30
+flatlands,36047067200,B,08:15:00,scheduled,4,XL0S1-4-1106-S02_051100_4..N43X004,Av N,08:20:20,08:21:10,Fulton St,08:52:30,08:52:30
+flatlands,36047067200,B,08:30:00,scheduled,4,XL0S1-4-1106-S02_052550_4..N06R,Av N,08:35:20,08:35:40,Fulton St,09:07:00,09:07:00
+homecrest,36047055400,B,07:45:00,scheduled,B,BFA26GEN-B088-Weekday-00_046600_B..N65R,Kings Hwy,07:50:46,07:52:00,Atlantic Av-Barclays Ctr,08:07:00,08:24:00
+homecrest,36047055400,B,07:45:00,scheduled,4,XL0S1-4-1106-S02_048250_4..N06R,Atlantic Av-Barclays Ctr,08:10:00,08:12:30,Fulton St,08:24:00,08:24:00
+homecrest,36047055400,B,08:00:00,scheduled,B,BFA26GEN-B088-Weekday-00_048400_B..N65R,Kings Hwy,08:05:46,08:10:00,Atlantic Av-Barclays Ctr,08:25:00,08:39:30
+homecrest,36047055400,B,08:00:00,scheduled,5,AFA26GEN-5115-Weekday-00_048800_5..N46R,Atlantic Av-Barclays Ctr,08:28:00,08:28:00,Fulton St,08:39:30,08:39:30
+homecrest,36047055400,B,08:15:00,scheduled,B,BFA26GEN-B088-Weekday-00_049700_B..N66R,Kings Hwy,08:20:46,08:23:00,Atlantic Av-Barclays Ctr,08:38:00,08:52:30
+homecrest,36047055400,B,08:15:00,scheduled,4,XL0S1-4-1106-S02_051100_4..N43X004,Atlantic Av-Barclays Ctr,08:41:00,08:41:00,Fulton St,08:52:30,08:52:30
+homecrest,36047055400,B,08:30:00,scheduled,B,BFA26GEN-B088-Weekday-00_051050_B..N66R,Kings Hwy,08:35:46,08:36:30,Atlantic Av-Barclays Ctr,08:51:00,09:07:00
+homecrest,36047055400,B,08:30:00,scheduled,4,XL0S1-4-1106-S02_052550_4..N06R,Atlantic Av-Barclays Ctr,08:54:00,08:55:30,Fulton St,09:07:00,09:07:00
+flatlands,36047067200,C,07:45:00,scheduled,BRT,proposed,Av N,07:48:50,07:53:27,Fulton St,08:12:45,08:36:30
+flatlands,36047067200,C,07:45:00,scheduled,A,BFA26GEN-A087-Weekday-00_045500_A..N55R,Utica Av,08:17:03,08:18:00,Fulton St,08:33:30,08:36:30
+flatlands,36047067200,C,08:00:00,scheduled,BRT,proposed,Av N,08:03:50,08:08:27,Church Av,08:18:53,08:48:30
+flatlands,36047067200,C,08:00:00,scheduled,4,XL0S1-4-1106-S02_050700_4..N06R,Church Av,08:21:59,08:23:15,Fulton St,08:48:30,08:48:30
+flatlands,36047067200,C,08:00:00,next direct train,BRT,proposed,Av N,08:03:50,08:08:27,Church Av,08:18:53,08:52:30
+flatlands,36047067200,C,08:00:00,next direct train,4,XL0S1-4-1106-S02_051100_4..N43X004,Church Av,08:21:59,08:27:15,Fulton St,08:52:30,08:52:30
+flatlands,36047067200,C,08:15:00,scheduled,BRT,proposed,Av N,08:18:50,08:23:27,Church Av,08:33:53,09:07:00
+flatlands,36047067200,C,08:15:00,scheduled,4,XL0S1-4-1106-S02_052550_4..N06R,Church Av,08:36:59,08:41:45,Fulton St,09:07:00,09:07:00
+flatlands,36047067200,C,08:15:00,next direct train,BRT,proposed,Av N,08:18:50,08:23:27,Church Av,08:33:53,09:10:00
+flatlands,36047067200,C,08:15:00,next direct train,4,XL0S1-4-1106-S02_052850_4..N43X004,Church Av,08:36:59,08:44:45,Fulton St,09:10:00,09:10:00
+flatlands,36047067200,C,08:30:00,scheduled,B46+,FB_D6-Weekday-SDon-051000_SBS46_719,UTICA AV/AVENUE N,08:32:07,08:34:00,UTICA AV/CHURCH AV,08:48:41,09:18:30
+flatlands,36047067200,C,08:30:00,scheduled,4,XL0S1-4-1106-S02_053750_4..N06R,Church Av,08:51:56,08:53:45,Fulton St,09:18:30,09:18:30
+flatlands,36047067200,C,08:30:00,next direct train,B46+,FB_D6-Weekday-SDon-051000_SBS46_719,UTICA AV/AVENUE N,08:32:07,08:34:00,UTICA AV/CHURCH AV,08:48:41,09:24:00
+flatlands,36047067200,C,08:30:00,next direct train,4,XL0S1-4-1106-S02_054350_4..N06R,Church Av,08:51:56,08:59:45,Fulton St,09:24:00,09:24:00
+homecrest,36047055400,C,07:45:00,scheduled,B,BFA26GEN-B088-Weekday-00_046600_B..N65R,Kings Hwy,07:50:46,07:52:00,Atlantic Av-Barclays Ctr,08:07:00,08:24:00
+homecrest,36047055400,C,07:45:00,scheduled,4,XL0S1-4-1106-S02_048250_4..N06R,Atlantic Av-Barclays Ctr,08:10:00,08:12:30,Fulton St,08:24:00,08:24:00
+homecrest,36047055400,C,08:00:00,scheduled,B,BFA26GEN-B088-Weekday-00_048400_B..N65R,Kings Hwy,08:05:46,08:10:00,Atlantic Av-Barclays Ctr,08:25:00,08:39:30
+homecrest,36047055400,C,08:00:00,scheduled,5,AFA26GEN-5115-Weekday-00_048800_5..N46R,Atlantic Av-Barclays Ctr,08:28:00,08:28:00,Fulton St,08:39:30,08:39:30
+homecrest,36047055400,C,08:15:00,scheduled,B,BFA26GEN-B088-Weekday-00_049700_B..N66R,Kings Hwy,08:20:46,08:23:00,Atlantic Av-Barclays Ctr,08:38:00,08:52:30
+homecrest,36047055400,C,08:15:00,scheduled,4,XL0S1-4-1106-S02_051100_4..N43X004,Atlantic Av-Barclays Ctr,08:41:00,08:41:00,Fulton St,08:52:30,08:52:30
+homecrest,36047055400,C,08:30:00,scheduled,B,BFA26GEN-B088-Weekday-00_051050_B..N66R,Kings Hwy,08:35:46,08:36:30,Atlantic Av-Barclays Ctr,08:51:00,09:07:00
+homecrest,36047055400,C,08:30:00,scheduled,4,XL0S1-4-1106-S02_052550_4..N06R,Atlantic Av-Barclays Ctr,08:54:00,08:55:30,Fulton St,09:07:00,09:07:00
