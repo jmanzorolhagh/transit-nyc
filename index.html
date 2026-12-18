@@ -39,6 +39,21 @@
   <p class="hud-unit">Jobs within reach</p>
 </aside>
 
+<div class="dock" id="dockBuild" aria-label="Utica Avenue options">
+  <div class="chips" role="group" aria-label="Choose an option">
+    <button data-plan="base" aria-pressed="true">Today</button>
+    <button data-plan="A" aria-pressed="false">Rapid bus <span>$0.3B</span></button>
+    <button data-plan="C" aria-pressed="false">Subway to Church Ave and rapid bus <span>$6.9B</span></button>
+    <button data-plan="B" aria-pressed="false">Subway to Kings Plaza <span>$15.8B</span></button>
+  </div>
+  <div class="dock-row"><p class="dock-result" id="planResult" aria-live="polite"></p><button class="replay" id="planReplay">Replay</button></div>
+</div>
+<div class="dock" id="dockPlans" aria-label="Transit plans">
+  <div class="chips" role="group" aria-label="Choose a plan" id="plansChips"></div>
+  <div class="dock-row"><p class="dock-result" id="plansResult" aria-live="polite"></p><button class="replay" id="plansCompare">Hold to compare with today</button></div>
+</div>
+<div id="tip" role="status" aria-live="polite"></div>
+
 <main>
   <section class="step step-cover" id="intro" data-step="intro">
     <div class="card cover">
@@ -110,6 +125,7 @@
       <h2>Access across the city</h2>
       <p>Each column is a small neighborhood of a few thousand people. Its height shows how many jobs its residents can reach by transit within 45 minutes. Its color shows the share of residents who are Black.</p>
       <div class="legend" aria-hidden="true"><span>0% Black</span><i></i><span>100%</span></div>
+      <p class="note hint"><span class="hint-fine">Point at</span><span class="hint-touch">Tap</span> any column to see its neighborhood.</p>
     </div>
   </section>
 
@@ -168,30 +184,22 @@
     </div>
   </section>
 
-  <section class="step" id="build" data-step="build">
+  <section class="step tall" id="build" data-step="build">
     <div class="card">
       <h2>Three proposals for Utica Avenue</h2>
-      <p>The MTA evaluated three options for the corridor. Select one to see how the Flatlands morning changes in the model.</p>
-      <div class="plans" role="group" aria-label="Utica Avenue options">
-        <button data-plan="A" aria-pressed="false"><b>Rapid bus</b><span>$0.3 billion</span></button>
-        <button data-plan="C" aria-pressed="false"><b>Subway to Church Ave and rapid bus</b><span>$6.9 billion</span></button>
-        <button data-plan="B" aria-pressed="false"><b>Subway to Kings Plaza</b><span>$15.8 billion</span></button>
-      </div>
-      <p class="result" id="planResult" aria-live="polite"></p>
-      <button class="replay" id="planReplay" hidden>Replay the morning</button>
-      <p class="note">Modeled estimates. Costs are the MTA study’s capital estimates.</p>
+      <p>The MTA evaluated three options for the corridor. Choose one in the bar at the bottom of the screen and the Flatlands morning replays with it. Choose Today to compare.</p>
+      <p class="note">Modeled estimates. Costs are the MTA study’s capital estimates. Keep scrolling for a clear view of the map.</p>
     </div>
   </section>
 
-  <section class="step" id="plans" data-step="plans">
+  <section class="step tall" id="plans" data-step="plans">
     <div class="card wide">
       <h2>Comparing plans</h2>
-      <p>The Utica options can be combined with the proposed Interborough Express, a light-rail line between Brooklyn and Queens. Each point is a plan, placed by its cost and by how much it narrows the citywide gap between Black and white New Yorkers. Select a point to show it on the model. Orange columns are neighborhoods whose access rises by more than 8%.</p>
+      <p>The Utica options can be combined with the proposed Interborough Express, a light-rail line between Brooklyn and Queens. Each point is a plan, placed by its cost and by how much it narrows the citywide gap between Black and white New Yorkers. Select a point here or in the bar below. Columns rise where access improves, and turn orange where it rises by more than 8%.</p>
       <figure class="chart">
         <svg id="plansChart" viewBox="0 0 360 240" role="group" aria-label="Plans by capital cost and share of the citywide gap narrowed"></svg>
         <figcaption>Share of the citywide gap narrowed, by capital cost.</figcaption>
       </figure>
-      <p class="result" id="plansResult" aria-live="polite"></p>
       <p class="note">Even the largest combination narrows the gap by about 4%. A project can change access a great deal for nearby neighborhoods while changing the citywide gap only a little.</p>
     </div>
   </section>

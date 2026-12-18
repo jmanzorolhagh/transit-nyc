@@ -32,8 +32,10 @@ em, i { font-style: normal; }
 .top {
   position: fixed; top: 0; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center;
-  padding: 22px clamp(20px, 4vw, 48px);
+  padding: 18px clamp(20px, 4vw, 48px) 26px;
   pointer-events: none;
+  /* a paper band, so cards scrolling up pass under the header instead of colliding with it */
+  background: linear-gradient(180deg, rgba(235,229,218,.98) 0%, rgba(235,229,218,.96) 62%, rgba(235,229,218,0) 100%);
 }
 .top a { pointer-events: auto; text-decoration: none; }
 .brand { font-weight: 600; font-size: 15px; letter-spacing: .01em; }
@@ -148,6 +150,45 @@ i.h { background: var(--h); }
 .picks button { font-size: 13px; padding: 6px 10px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
+/* long sections: the card scrolls away and leaves the map and its controls */
+.step.tall { min-height: 250vh; align-items: flex-start; padding-top: 16vh; }
+
+/* docked option bars */
+.dock {
+  position: fixed; z-index: 6; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+  width: min(1000px, calc(100vw - 48px));
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 18px 50px rgba(60, 50, 35, .16);
+  padding: 12px 14px 10px; opacity: 0; pointer-events: none; transition: opacity .5s, transform .5s;
+}
+.dock.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.chips { display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chips button { font-size: 13.5px; padding: 7px 12px; border-radius: 999px; white-space: nowrap; flex: none; }
+.chips button span { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.chips button[aria-pressed="true"] { background: var(--ink); color: #fbf9f5; box-shadow: none; }
+.chips button[aria-pressed="true"] span { color: #d9d2c4; }
+.dock-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.dock-result { flex: 1; margin: 0; font-size: 14px; line-height: 1.45; }
+.dock .replay { margin: 0; flex: none; font-size: 13px; padding: 6px 12px; }
+#plansCompare { user-select: none; -webkit-user-select: none; touch-action: none; }
+#plansCompare.held { background: var(--ink); color: #fbf9f5; }
+
+/* readout for whatever the pointer is on */
+#tip {
+  position: fixed; z-index: 7; left: 0; top: 0; pointer-events: none;
+  min-width: 180px; max-width: 260px; padding: 9px 12px;
+  background: rgba(251,249,245,.97); border: 1px solid var(--line); border-radius: 5px;
+  box-shadow: 0 10px 30px rgba(60, 50, 35, .14);
+  font-size: 13px; line-height: 1.45; opacity: 0; transition: opacity .2s;
+}
+#tip.on { opacity: 1; }
+#tip b { display: block; font-size: 14px; margin-bottom: 2px; }
+#tip .gain { color: var(--f); font-weight: 600; }
+.hint-touch { display: none; }
+.touch .hint-fine { display: none; }
+.touch .hint-touch { display: inline; }
+
 /* race */
 .step-race { min-height: 600vh; display: block; position: relative; padding: 0; }
 .step-race .beat { position: absolute; left: clamp(20px, 6vw, 96px); }
@@ -168,7 +209,7 @@ i.h { background: var(--h); }
 
 /* clock panel */
 #hud {
-  position: fixed; z-index: 4; right: clamp(40px, 5vw, 80px); top: 84px;
+  position: fixed; z-index: 6; right: clamp(40px, 5vw, 80px); top: 84px;
   min-width: 290px; padding: 16px 18px 12px;
   background: var(--card); border: 1px solid var(--line); border-radius: 6px;
   box-shadow: 0 18px 50px rgba(60, 50, 35, .10);
@@ -221,6 +262,11 @@ i.h { background: var(--h); }
   .card p { margin-bottom: 10px; }
   .step-race { min-height: 600vh; padding: 0; }
   .step-race .beat { left: 14px; right: 14px; width: auto; }
+  .step.tall { align-items: flex-start; padding-top: 34vh; min-height: 320vh; }
+  .dock { bottom: 10px; width: calc(100vw - 20px); padding: 10px 10px 8px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .chips button { font-size: 13px; padding: 6px 10px; }
+  .dock-result { font-size: 13px; }
   .step-race .beat.small { max-width: none; }
   h1 { font-size: 36px; }
   h2 { font-size: 24px; }
