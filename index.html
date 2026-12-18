@@ -17,7 +17,7 @@
 </header>
 
 <nav class="dots" aria-label="Sections">
-  <a href="#intro" title="Introduction"></a><a href="#work" title="Where jobs are located"></a><a href="#doors" title="Two homes in southern Brooklyn"></a><a href="#race" title="Leaving at 8:00 a.m."></a><a href="#why" title="Why the difference"></a><a href="#city" title="Access across the city"></a><a href="#gap" title="Average access by race"></a><a href="#time" title="The time it takes"></a><a href="#income" title="Race and income"></a><a href="#housing" title="Where people live"></a><a href="#history" title="Utica Avenue"></a><a href="#build" title="Three proposals"></a><a href="#plans" title="Comparing plans"></a><a href="#local" title="Your neighborhood"></a><a href="#end" title="What this suggests"></a>
+  <a href="#intro" title="Introduction"></a><a href="#work" title="Where jobs are located"></a><a href="#doors" title="Two homes in southern Brooklyn"></a><a href="#race" title="Leaving at 8:00 a.m."></a><a href="#why" title="Why the difference"></a><a href="#city" title="Access across the city"></a><a href="#gap" title="Average access by race"></a><a href="#time" title="The time it takes"></a><a href="#income" title="Race and income"></a><a href="#housing" title="Where people live"></a><a href="#turn" title="What could change it"></a><a href="#history" title="Utica Avenue"></a><a href="#build" title="Three proposals"></a><a href="#plans" title="Comparing plans"></a><a href="#value" title="Value for money"></a><a href="#local" title="Your neighborhood"></a><a href="#end" title="What this suggests"></a>
 </nav>
 
 <div class="labels" aria-hidden="true">
@@ -59,7 +59,7 @@
     <div class="card cover">
       <p class="kicker">TransitEquity NYC</p>
       <h1>Transit and access to jobs in New York City</h1>
-      <p class="deck">This model estimates how many jobs residents of each neighborhood can reach by public transit, using real bus and subway schedules. It follows two homes in Brooklyn, then looks at the whole city.</p>
+      <p class="deck">This model estimates how many jobs residents of each neighborhood can reach by public transit, using real bus and subway schedules. It follows two homes in Brooklyn, looks at the whole city, and ends with what could narrow the gap.</p>
       <p class="cue">Scroll to begin<span class="drag-hint">. Drag the model to rotate it.</span></p>
     </div>
   </section>
@@ -176,6 +176,14 @@
     </div>
   </section>
 
+  <section class="step step-turn" id="turn" data-step="turn">
+    <div class="card cover turn">
+      <p class="kicker">Part two</p>
+      <h2>What could change it</h2>
+      <p class="deck">The gap reflects decisions about where people could live and where transit was built. Different decisions could narrow it. The rest of this exhibit tests proposals the MTA has already studied for Brooklyn and Queens, and asks which do the most for the neighborhoods with the least access.</p>
+    </div>
+  </section>
+
   <section class="step" id="history" data-step="history">
     <div class="card">
       <h2>Utica Avenue</h2>
@@ -200,7 +208,19 @@
         <svg id="plansChart" viewBox="0 0 360 240" role="group" aria-label="Plans by capital cost and share of the citywide gap narrowed"></svg>
         <figcaption>Share of the citywide gap narrowed, by capital cost.</figcaption>
       </figure>
-      <p class="note">Even the largest combination narrows the gap by about 4%. A project can change access a great deal for nearby neighborhoods while changing the citywide gap only a little.</p>
+      <p class="note">Even the largest combination narrows the gap by about 4%. A project can change access a great deal for nearby neighborhoods while changing the citywide gap only a little. Cost changes the picture, as the next section shows.</p>
+    </div>
+  </section>
+
+  <section class="step" id="value" data-step="value">
+    <div class="card wide">
+      <h2>What each dollar does</h2>
+      <p>Measured per dollar, the rapid bus does far more than any rail plan. For every $1 million of capital cost, it narrows the citywide gap by about <span data-n="vBus"></span> jobs. The full Utica subway narrows it by <span data-n="vSubway"></span>. The map shows the neighborhoods the rapid bus reaches.</p>
+      <figure class="chart">
+        <svg id="valueChart" viewBox="0 0 360 214" role="img" aria-label="Jobs of the citywide gap narrowed per one million dollars of capital cost, by plan"></svg>
+        <figcaption>Jobs of the citywide gap narrowed per $1 million of capital cost.</figcaption>
+      </figure>
+      <p class="note">The model also tested the rapid bus running slower and less often (16 km/h every 8 minutes instead of 21 km/h every 5). Even then, it does about <span data-n="vSlowRatio"></span> times as much per dollar as the full subway at its planned speed. Costs are capital estimates only.</p>
     </div>
   </section>
 
@@ -220,10 +240,16 @@
   </section>
 
   <section class="step step-end" id="end" data-step="end">
-    <div class="card">
+    <div class="card wide">
       <h2>What this suggests</h2>
-      <p>The gap measured here follows from where people live, where jobs are located and where rail service runs. Each of those reflects past decisions about housing and transit investment, and the gap holds even between neighborhoods with similar incomes.</p>
-      <p>Transit proposals are usually compared by ridership, cost and travel time. This model adds a further measure: how much a project narrows the difference in job access between Black and white New Yorkers. That measure can be part of public review of the next transit plans.</p>
+      <p>The gap measured here follows from where people live, where jobs are located and where rail service runs. It holds even between neighborhoods with similar incomes. The model points to four priorities:</p>
+      <ol class="asks">
+        <li><strong>Count the gap.</strong> Rank transit projects by how much they narrow the difference in job access between Black and white New Yorkers, alongside ridership, cost and travel time.</li>
+        <li><strong>Start with buses.</strong> Fast, inexpensive bus improvements in the least-connected Black neighborhoods narrow the gap the most per dollar.</li>
+        <li><strong>Build rail as a program.</strong> No single line closes a gap this size. The best combination modeled here narrows it by 4%, so rail projects belong in a longer plan aimed at the neighborhoods with the least access.</li>
+        <li><strong>Decide with the neighborhoods affected.</strong> Analysis like this belongs in public review, where residents can weigh the trade-offs for themselves.</li>
+      </ol>
+      <p class="note">The model tests seven plans for two corridors. It suggests priorities and a way to judge projects, not a complete solution.</p>
       <div class="links">
         <a class="primary" href="https://ibx.mta.info/get-involved/">Interborough Express public engagement</a>
         <a href="https://communityprofiles.planning.nyc.gov/">Find your community district</a>
