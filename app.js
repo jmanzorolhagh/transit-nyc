@@ -76,7 +76,7 @@ const sortedPlans = () =>
   DB.options
     .filter(
       (o) =>
-        o.minutes === t && o.scenario in names && (o.cost_m || 0) <= budget,
+        o.minutes === t && o.scenario in names && (o.cost_m || 0) <= budget && (goal !== "closure" || (o.black >= 0 && o.white >= 0)),
     )
     .sort((a, b) => b[goal] - a[goal] || (a.cost_m || 0) - (b.cost_m || 0));
 const tag = (x) => `<div class="tag">${x}</div>`,
@@ -340,7 +340,7 @@ function utica() {
   );
 }
 const links = `<h3>Participate locally</h3>
-<p><a href="https://www.nyc.gov/site/communityboards/about/brooklyn-boards.page">Brooklyn community board directory ↗</a><br><a href="https://communityprofiles.planning.nyc.gov/">Find your community district ↗</a><br><a href="https://ibx.mta.info/">IBX meetings and updates ↗</a><br><a href="https://www.mta.info/transparency/board-and-committee-meetings">MTA board meetings ↗</a><br><a href="https://www.ridersny.org/">Riders Alliance ↗</a><br><a href="https://access.nyc.gov/programs/fair-fares/">Check Fair Fares eligibility ↗</a></p>`;
+<p><a href="https://www.nyc.gov/site/communityboards/about/brooklyn-boards.page">Brooklyn community board directory ↗</a><br><a href="https://communityprofiles.planning.nyc.gov/">Find your community district ↗</a><br><a href="https://ibx.mta.info/get-involved/">IBX meetings and updates ↗</a><br><a href="https://www.mta.info/transparency/board-and-committee-meetings">MTA board meetings ↗</a><br><a href="https://www.ridersny.org/">Riders Alliance ↗</a><br><a href="https://access.nyc.gov/programs/fair-fares/">Check Fair Fares eligibility ↗</a></p>`;
 function profile() {
   const n = local();
   return (
@@ -378,11 +378,12 @@ function methods() {
  <h3>2 · Who benefits?</h3><p>Group means weight each tract by its estimated count of residents in that group. Vehicle comparisons use households. The ACS is a survey. Small-area estimates can be noisy, and within-tract differences are hidden. No causal interpretation follows from these differences.</p>
  <h3>3 · Proposed service</h3><p>Utica alternatives follow MTA comparison maps. Added service keeps today’s routes, including B46. Through-running extends terminal 4 trips instead of implementing MTA’s proposed 5 and 8 service. IBX uses the project map, 32 minutes and five-minute intervals. All results are independent scenarios.</p>
  <p>Budgets use construction estimates in 2027 dollars from one study. The newer IBX alignment and altered operations make these rough cost proxies. See the slower tests for sensitivity.</p>
+ <h3>Time to an opportunity target</h3><p>The editorial curves rerun the baseline at five-minute intervals from 20 through 60 minutes. A crossing is the first tested threshold where the population-weighted average reaches the target. Differences between group curves describe aggregate access, and exact crossing times within each interval are unknown.</p>
  <h3>4 · What’s missing?</h3><p>These are existing jobs within reach. Hiring, wages, fare barriers, disability access, crowding, delays and housing displacement can change who actually benefits. Homes and workplaces stay fixed.</p>
  <h3>Sources and downloads</h3>
  <p><a href="https://www.mta.info/developers">MTA schedules</a> · <a href="https://data.ny.gov/d/q43a-ygsk">MTA evaluation</a> · <a href="https://future.mta.info/documents/20-YearNeedsAssessment_ComparativeEvaluation.pdf#page=34">Utica plans</a> · <a href="https://ibx.mta.info/about/">IBX</a><br>
  <a href="https://lehd.ces.census.gov/data/">LODES 8 WAC 2023</a> · <a href="https://www2.census.gov/programs-surveys/acs/summary_file/2023/table-based-SF/data/5YRData/">ACS 2019–23</a> · <a href="https://data.cityofnewyork.us/d/63ge-mke6">NYC Planning tracts</a> · <a href="https://www.openstreetmap.org/copyright">OSM contributors</a><br>
- <a href="https://www.nyc.gov/assets/climate/downloads/pdfs/EJNYC_Report.pdf#page=61">EJNYC, p. 59</a> · <a href="https://dashboard.transitcenter.org/data">TransitCenter</a></p>
+ <a href="https://www.nyc.gov/assets/climate/downloads/pdfs/EJNYC_Report.pdf#page=61">EJNYC, p. 59</a> · <a href="https://dashboard.transitcenter.org/data">TransitCenter</a><br><a href="opportunity.csv" download>Measured time curves ↓ CSV</a> · <a href="operating-sensitivity.csv" download>Slower service scenarios ↓ CSV</a></p>
  ${["findings", "alternatives", "nta2020", "tracts"].map((k, i) => `<a href="${k}.csv" download>${["Group means", "Scenario comparison", "Neighborhoods", "Tracts and margins of error"][i]} ↓ CSV</a><br>`).join("")}`
   );
 }
@@ -748,6 +749,9 @@ panel.onclick = (e) => {
       ) +
       row("NYC baseline", fmt(mean())) +
       stats(n) +
+      '<h3>Compare the local options</h3>' +
+      ["A", "B", "C", "I"].map(k => row(names[k], plus(gain(n, k)) + " jobs per resident")).join("") +
+      row("Selected-plan citywide gains", "Black " + plus(mean("black", project)-mean("black")) + " · White " + plus(mean("white", project)-mean("white"))) +
       `<p class="small">ACS 2019–23 · LODES 2023 · NYC Planning · MTA GTFS, Dec 9 2026 · © OpenStreetMap contributors. Average of five AM departures, NYC jobs only. Addresses, fares, reliability and displacement can change outcomes. Fixed population, proposed service, no hiring forecast.</p><small>Find a board at communityprofiles.planning.nyc.gov · Plans at data.ny.gov/d/q43a-ygsk and ibx.mta.info</small>`;
     window.print();
     return;

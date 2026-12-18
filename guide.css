@@ -1,0 +1,441 @@
+#experience[data-case="false"] .case-navigation {
+  display: none;
+}
+#opportunityGuide {
+  display: block;
+}
+.guide-screen {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+  padding: clamp(32px, 5.6vh, 85px) var(--gutter) clamp(28px, 4vh, 64px);
+  max-width: 1680px;
+  min-height: calc(100svh - 143px);
+  margin: auto;
+}
+.guide-opening {
+  grid-template-columns: minmax(310px, 1fr) minmax(0, 1fr);
+}
+.guide-kicker {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.74rem;
+  font-weight: 810;
+  margin: 0 0 24px;
+}
+#experience .guide-screen h1 {
+  font-size: clamp(64px, 7.8vw, 133px);
+  font-weight: 560;
+  text-wrap: balance;
+  line-height: 0.87;
+  letter-spacing: -0.066em;
+}
+#experience .guide-opening h1 {
+  font-size: clamp(64px, 7.05vw, 125px);
+}
+.guide-deck {
+  font-size: clamp(17px, 1.47vw, 24px);
+  line-height: 1.43;
+  margin: 23px 0;
+  max-width: 33ch;
+}
+.guide-deck strong {
+  color: var(--accent);
+}
+#experience a.guide-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  align-self: flex-start;
+  max-width: 100%;
+  background: var(--ink);
+  border-radius: 3px;
+  color: #fff9e9;
+  font-weight: 730;
+  font-size: 14px;
+  padding: 13px 15px;
+  margin: 6px 0 0;
+}
+#experience a.guide-next:hover {
+  background: #345646;
+}
+.guide-copy > .guide-link {
+  display: table;
+  margin-bottom: 14px;
+}
+.guide-board,
+.city-board,
+.guide-map {
+  margin: 0;
+  border-radius: 5px;
+  background: #e8ece0;
+  border: 1px solid #bec8bc;
+  min-width: 0;
+}
+.guide-board,
+.city-board {
+  padding: clamp(18px, 3vw, 47px);
+}
+.city-board {
+  background: #15372e;
+  color: #fff4dc;
+  border-color: #15372e;
+}
+.city-board-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #b8d3c27a;
+  padding: 0 0 13px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero-series + .hero-series {
+  margin-top: 22px;
+}
+.hero-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.hero-label b {
+  font-size: clamp(13px, 1.1vw, 18px);
+}
+.hero-label span {
+  font-size: 13px;
+}
+.hero-label strong {
+  font-size: clamp(24px, 3.8vw, 54px);
+  font-weight: 770;
+  letter-spacing: -0.058em;
+  line-height: 1;
+}
+.unit-grid {
+  display: grid;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: clamp(2px, 0.4vw, 6px);
+  margin: 10px 0 6px;
+}
+.unit-grid i {
+  aspect-ratio: 1;
+  border: 1px solid #aac9af7a;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--square) var(--filled),
+    transparent var(--filled)
+  );
+}
+.hero-series.white {
+  --square: #b9e1c0;
+}
+.hero-series.black {
+  --square: #ff9b6c;
+}
+.hero-series small,
+.city-board figcaption {
+  color: #d5e1ce;
+}
+.city-board figcaption {
+  border-top: 1px solid #b8d3c27a;
+  padding-top: 13px;
+  margin-top: 20px;
+  font-size: 12px;
+}
+.city-board a {
+  color: #fff0d9;
+}
+#experience :is(.guide-link, .city-board a, .guide-resources a) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide-map {
+  overflow: hidden;
+}
+.guide-map canvas {
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: clamp(335px, 60vh, 620px);
+}
+.guide-map figcaption {
+  font-size: 13px;
+  padding: 12px 16px;
+  min-height: 42px;
+}
+.guide-field {
+  display: block;
+  margin: 15px 0 5px;
+  font-size: 13px;
+  font-weight: 770;
+}
+.guide-screen select {
+  display: block;
+  width: min(100%, 420px);
+  padding: 8px 10px;
+  border-color: #8e9c91;
+  background: #fffaf0;
+}
+.guide-screen input[type="range"] {
+  width: min(100%, 360px);
+  height: 22px;
+  accent-color: var(--accent);
+  padding: 0;
+}
+.guide-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 14px;
+}
+.guide-tabs button {
+  border: 1px solid #acb6aa;
+  border-radius: 4px;
+  background: #e8ece0;
+  padding: 8px 10px;
+  font-size: 13px;
+}
+.guide-tabs button:hover {
+  background: #d5e3d4;
+}
+.guide-tabs button[aria-pressed="true"] {
+  background: #20382d;
+  color: #fff8e8;
+  border-color: #20382d;
+}
+.guide-readout {
+  font-size: 16px;
+  margin: 14px 0 16px;
+}
+.guide-readout strong {
+  color: var(--accent);
+  font-size: 1.2em;
+}
+.guide-note {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #46574d;
+  margin: 13px 0;
+}
+.guide-board h2 {
+  font:
+    620 clamp(27px, 3vw, 45px)/1 News,
+    Georgia;
+  margin: 0 0 13px;
+  letter-spacing: -0.038em;
+}
+.guide-board h2 + p {
+  margin: 0 0 7px;
+}
+#curve {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 38vh, 385px);
+}
+#crossings > div,
+.policy-rows > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #b4bfb6;
+  font-size: 13px;
+}
+#crossings i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--marker);
+}
+#crossings b,
+.policy-rows b {
+  text-align: right;
+}
+.guide-board .guide-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+.distribution-row {
+  padding: 10px 0;
+  font-size: 13px;
+  border-bottom: 1px solid #b4bfb6;
+}
+.distribution-row b {
+  font-size: 15px;
+}
+.distribution-row span {
+  color: #324f41;
+}
+.distribution-row i {
+  display: block;
+  height: 7px;
+  border-radius: 6px;
+  margin: 6px 0;
+  background: linear-gradient(
+    90deg,
+    #154b36 var(--tail, 0%),
+    #74a88e var(--tail, 0%) var(--median),
+    #c5cfc3 var(--median)
+  );
+}
+.distribution-row small {
+  font-weight: 650;
+}
+.policy-board details {
+  font-size: 13px;
+  padding-top: 9px;
+  margin-block: 8px;
+}
+.policy-board details summary {
+  margin-bottom: 0;
+}
+#policyWinner .policy-rows {
+  margin: 10px 0;
+}
+.objectives {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.objectives button {
+  text-align: left;
+  text-wrap: balance;
+}
+.remaining-track {
+  height: 20px;
+  margin-top: 20px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    #468362 var(--closed),
+    #d89572 var(--closed)
+  );
+  border: 1px solid #986b5a;
+}
+#remainingBar small {
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+}
+.guide-resources {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.guide-footer {
+  padding: 0 var(--gutter);
+  border-top: 1px solid var(--line);
+}
+.guide-footer nav {
+  height: auto;
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 40px);
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+.guide-footer a {
+  padding: 5px 0;
+  font-size: 12px;
+}
+.guide-footer [aria-current="step"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+@media (max-width: 850px) {
+  .guide-screen,
+  .guide-opening {
+    grid-template-columns: 1fr;
+    gap: 21px;
+    padding-top: 27px;
+    min-height: 0;
+  }
+  .guide-kicker {
+    margin-bottom: 16px;
+  }
+  #experience :is(.guide-screen h1, .guide-opening h1) {
+    font-size: clamp(54px, 11vw, 85px);
+    text-wrap: initial;
+  }
+  #experience .guide-opening h1 br {
+    display: block;
+  }
+  .guide-deck {
+    margin: 14px 0;
+  }
+  .guide-map canvas {
+    height: clamp(290px, 57vh, 430px);
+  }
+  .city-board-header {
+    font-size: 10px;
+    margin-bottom: 15px;
+  }
+  .city-board figcaption {
+    margin-top: 12px;
+  }
+  .hero-series + .hero-series {
+    margin-top: 14px;
+  }
+}
+
+.history-row {
+  display: grid;
+  grid-template-columns: 3ch 1fr 4ch;
+  gap: 14px;
+  align-items: center;
+  margin: 17px 0;
+  font-weight: 700;
+}
+.history-row div {
+  position: relative;
+  height: 13px;
+  border-radius: 2px;
+  background: #c4d2c4;
+}
+.history-row i {
+  display: block;
+  height: 100%;
+  background: #2b7659;
+  border-radius: 2px;
+}
+.history-row strong {
+  font-variant-numeric: tabular-nums;
+}
+.history-board .guide-link {
+  margin-right: 12px;
+}
+.history-timeline {
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+.history-timeline li {
+  display: grid;
+  grid-template-columns: 6ch 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #b4bfb6;
+}
+.history-timeline p {
+  margin: 0;
+}
+
+.guide-button {
+  display: block;
+  font-size: 12px;
+  padding: 5px 8px;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+#experience a.inline-source { text-decoration: underline; text-underline-offset: 3px; }

@@ -1,18 +1,150 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The 8:45 Shift · TransitEquity NYC</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="story.css"><script defer src="data.js"></script><script defer src="streets.js"></script><script defer src="invitations.js"></script><script defer src="journeys.js"></script><script defer src="app.js"></script><script defer src="story.js"></script><script defer src="reform.js"></script></head>
+<title>The Geography of Opportunity · TransitEquity NYC</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="story.css"><script defer src="data.js"></script><script defer src="streets.js"></script><script defer src="invitations.js"></script><script defer src="journeys.js"></script><script defer src="app.js"></script><script defer src="story.js"></script><script defer src="reform.js"></script><link rel="stylesheet" href="guide.css"><script defer src="opportunity.js"></script><script defer src="guide.js"></script></head>
 <body data-screen="story">
 <div id="experience">
   <header class="experience-header">
     <a class="identity" href="#cover"><span class="identity-mark" aria-hidden="true"><i></i><i></i></span>TransitEquity <strong>NYC</strong></a>
-    <nav aria-label="Story chapters">
+    <nav class="case-navigation" aria-label="Fulton Street case study">
       <a href="#riders">The commute</a><a href="#reach">Who makes it</a><a href="#reform">Change the route</a>
     </nav>
     <a class="research-link" href="#atlas">Research ↗</a>
   </header>
+<main id="opportunityGuide">
+  <section id="cover" class="guide-screen guide-opening">
+    <div class="guide-copy">
+      <p class="guide-kicker">The Geography of Opportunity</p>
+      <h1>Same <em>45 minutes.</em><br>Unequal access.</h1>
+      <p class="guide-deck">In our model, Black New Yorkers can reach <strong id="heroGap"></strong> fewer jobs than white New Yorkers in the same transit trip window.</p>
+      <a class="guide-next" href="#geography">See where the gap shows up <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="city-board" aria-label="Relative job access in 45 minutes">
+      <div class="city-board-header"><span>New York City</span><span>45 minutes on transit and foot</span></div>
+      <div class="hero-bars" id="heroBars"></div>
+      <figcaption>White average = 100. The squares show relative job counts. The sets of reachable jobs can differ by where people live. <a href="#methods">Sources and methods ↗</a></figcaption>
+    </figure>
+  </section>
+  <section id="geography" class="guide-screen" hidden>
+    <div class="guide-copy">
+      <p class="guide-kicker">New York City</p>
+      <h1>Where the <em>jobs are.</em></h1>
+      <p id="geoCopy" class="guide-deck"></p>
+      <div class="guide-tabs" id="geoLayers" role="group" aria-label="Map layer">
+        <button data-layer="work">Job locations</button><button data-layer="rail">Subway</button><button data-layer="access">Jobs in reach</button><button data-layer="black">Black residents</button><button data-layer="low">Lowest access</button>
+      </div>
+      <label class="guide-field" for="geoPlace">Spotlight a neighborhood</label><select id="geoPlace"></select>
+      <p id="geoReadout" class="guide-readout" aria-live="polite"></p>
+      <a class="guide-next" href="#history">How did we get here? <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="guide-map">
+      <canvas id="geoMap" aria-label="Selected New York City map layer. Use the neighborhood selector to read a local estimate."></canvas>
+      <figcaption id="geoLegend"></figcaption>
+    </figure>
+  </section>
+  <section id="history" class="guide-screen" hidden>
+    <div class="guide-copy">
+      <p class="guide-kicker">Housing, jobs and transit</p>
+      <h1>The map <em>has a history.</em></h1>
+      <p class="guide-deck">Where people live, where jobs grow, and which routes get built can change on different timelines.</p>
+      <div class="guide-tabs" id="historyTopics" role="group" aria-label="Historical record">
+        <button data-history="housing">Housing</button><button data-history="jobs">Jobs</button><button data-history="utica">Utica Avenue</button>
+      </div>
+      <p class="guide-note">The historical records describe population, employment, and investment. Our transit access model uses current data.</p>
+      <a class="guide-next" href="#time">Try the same job target <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="guide-board history-board" id="historyBoard" aria-live="polite"></div>
+  </section>
+  <section id="time" class="guide-screen" hidden>
+    <div class="guide-copy">
+      <p class="guide-kicker">Time burden</p>
+      <h1>How many <em>minutes?</em></h1>
+      <p class="guide-deck">Set an opportunity target. Find the first modeled time when each group’s average reaches it.</p>
+      <label class="guide-field" for="jobTarget">Target <output id="jobTargetLabel"></output> jobs</label>
+      <input id="jobTarget" type="range" min="250000" max="3000000" step="50000" value="500000">
+      <label class="guide-field" for="curvePlace">Compare with a place</label><select id="curvePlace"></select>
+      <p class="guide-note">Times are measured in five-minute steps. The comparison uses group averages across five weekday departures.</p>
+      <a class="guide-next" href="#underserved">Look inside the averages <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="guide-board time-board">
+      <canvas id="curve" aria-label="Job access curves from 20 to 60 minutes. Text below gives each group’s first modeled time at the target."></canvas>
+      <figcaption id="crossings" aria-live="polite"></figcaption>
+      <a class="guide-link" href="opportunity.csv" download>Download the measured curves ↓</a>
+    </figure>
+  </section>
+  <section id="underserved" class="guide-screen" hidden>
+    <div class="guide-copy">
+      <p class="guide-kicker">Who is underserved?</p>
+      <h1>An average <em>hides a lot.</em></h1>
+      <p class="guide-deck">Compare the middle with the lower end of the distribution. Each group includes residents with very different access to work.</p>
+      <label class="guide-field" for="groupLens">Compare by</label>
+      <select id="groupLens"><option value="race">Race and ethnicity</option><option value="poverty">Poverty status</option><option value="income">Neighborhood income</option><option value="vehicle">Household vehicle access</option><option value="rail">Distance to rail</option><option value="borough">Borough</option><option value="earnings">Lower-wage jobs</option></select>
+      <p id="groupNote" class="guide-note"></p>
+      <a class="guide-next" href="#network">Test an investment in Brooklyn <span aria-hidden="true">→</span></a>
+    </div>
+    <div id="distributionBoard" class="guide-board" aria-live="polite"></div>
+  </section>
+  <section id="network" class="guide-screen" hidden>
+    <div class="guide-copy">
+      <p class="guide-kicker">Utica Avenue and the Interborough Express</p>
+      <h1>Change <em>the network.</em></h1>
+      <p class="guide-deck">Pick a neighborhood and a proposal. The map shows where more jobs would come within a 45-minute trip.</p>
+      <label class="guide-field" for="networkPlace">Neighborhood</label><select id="networkPlace"></select>
+      <div id="networkPlans" class="guide-tabs" role="group" aria-label="Network proposal"></div>
+      <p id="networkReadout" class="guide-readout" aria-live="polite"></p>
+      <a class="guide-link" href="#shift">Optional · Follow two trips to Fulton ↗</a>
+      <a class="guide-next" href="#invest">Decide who should benefit <span aria-hidden="true">→</span></a>
+    </div>
+    <figure class="guide-map">
+      <canvas id="networkMap" aria-label="Map of additional jobs in reach with a proposed transit network."></canvas>
+      <figcaption id="networkLegend"></figcaption>
+    </figure>
+  </section>
+  <section id="invest" class="guide-screen" hidden>
+    <div class="guide-copy">
+      <p class="guide-kicker">The budget decision</p>
+      <h1>What would <em>you fund?</em></h1>
+      <p class="guide-deck">Choose what the city should prioritize. Each goal ranks the same set of feasible networks.</p>
+      <label for="civicBudget" class="guide-field">Construction cap <output id="civicBudgetValue"></output></label>
+      <input type="range" min="0" max="22000" step="10" value="15790" id="civicBudget">
+      <button id="civicTradeoff" class="guide-button">Try the $21.33B cap</button>
+      <div class="guide-tabs objectives" role="group" aria-label="Investment priority">
+        <button data-aim="jobs_per_resident">More jobs overall</button><button data-aim="poor">Help people below poverty</button><button data-aim="closure">Narrow the Black–white gap</button><button data-aim="low_access">Help the lowest-access areas</button>
+      </div>
+      <p class="guide-note">Construction figures are rough cost proxies in 2027 dollars.</p>
+      <a class="guide-next" href="#remaining">See how much changes <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="guide-board policy-board">
+      <div id="policyWinner" aria-live="polite"></div>
+      <details id="policyDetails"><summary>Compare objectives and feasible plans</summary><div id="policyTable"></div></details>
+      <details id="policySensitivity"><summary>What if service is slower?</summary><div id="sensitivityResult"></div></details>
+      <a id="openLab" class="guide-link" href="#budget">Open the full Budget Lab and map ↗</a>
+    </div>
+  </section>
+  <section id="remaining" class="guide-screen" hidden>
+    <div class="guide-copy">
+      <p class="guide-kicker">From evidence to action</p>
+      <h1>What <em>remains?</em></h1>
+      <p id="remainingText" class="guide-deck"></p>
+      <div id="remainingBar"></div>
+      <p class="guide-note">Where people can afford to live, where work is located, hiring, qualifications, fares, disability access, reliability, and work schedules all shape whether reachable jobs become real opportunities. Investment can also put displacement pressure on neighborhoods.</p>
+    </div>
+    <div class="guide-board action-board">
+      <h2>Take it to your neighborhood.</h2>
+      <p>Choose a place and print a briefing with a map, local access estimates, and modeled changes you can discuss at a public meeting.</p>
+      <p class="guide-note">The project draws on <a class="inline-source" href="https://doi.org/10.1080/10999940009362222">Manning Marable’s account of Black Studies</a>. It measures an inequality, examines how equal travel time can mask different access to work, and tests public choices that could narrow the gap.</p>
+      <label for="briefPlace" class="guide-field">Neighborhood</label><select id="briefPlace"></select>
+      <a id="guideProfile" class="guide-next" href="#profile">Open local briefing <span aria-hidden="true">→</span></a>
+      <div class="guide-resources"><a href="https://ibx.mta.info/get-involved/">IBX public engagement ↗</a><a href="https://communityprofiles.planning.nyc.gov/">Find your community district ↗</a><a href="#methods">Sources, limitations and data ↗</a></div>
+    </div>
+  </section>
+  <footer class="guide-footer">
+    <nav aria-label="Chapters"><a href="#cover">The gap</a><a href="#geography">Geography</a><a href="#history">History</a><a href="#time">Time</a><a href="#underserved">Who benefits</a><a href="#network">Network</a><a href="#invest">Budget</a><a href="#remaining">Take action</a></nav>
+  </footer>
+</main>
 
-  <main id="cover" class="chapter">
+
+  <main id="shift" class="chapter" hidden>
     <div class="cover-copy">
       <p class="caption">Brooklyn to Lower Manhattan</p>
       <h1>The <em>8:45</em> <br>shift.</h1>
@@ -95,7 +227,7 @@
 </div>
 <div id="research">
 <header>
-<a class="brand identity" href="#riders" title="Back to the commute"><span class="identity-mark" aria-hidden="true"><i></i><i></i></span>TransitEquity <strong>NYC</strong></a>
+<a class="brand identity" href="#cover" title="Back to the story"><span class="identity-mark" aria-hidden="true"><i></i><i></i></span>TransitEquity <strong>NYC</strong></a>
 <nav aria-label="Research views"><a href="#riders">Commute</a><a href="#reach">Who makes it</a><a href="#reform">Reform</a><a href="#atlas">Atlas</a><a href="#gaps">Disparities</a><a href="#projects">Projects</a><a href="#budget">Budget lab</a><a href="#utica">Utica Avenue</a><a href="#profile">Local profile</a></nav>
 <a href="#methods" class="methods">Methods <span>↗</span></a></header>
 <main>

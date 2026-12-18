@@ -74,7 +74,7 @@ body[data-screen="research"] #experience,
   margin: 0 auto;
   padding: clamp(24px, 5vh, 76px) var(--gutter);
 }
-#cover,
+#shift,
 #reach,
 #reform,
 .ride-grid {
@@ -83,7 +83,7 @@ body[data-screen="research"] #experience,
   gap: clamp(25px, 5vw, 96px);
   align-items: center;
 }
-#cover,
+#shift,
 #reach {
   min-height: calc(100svh - 78px);
 }
@@ -464,7 +464,7 @@ body[data-screen="research"] #experience,
     margin-left: auto;
     font-size: 12px;
   }
-  #cover,
+  #shift,
   #reach,
   #reform,
   .ride-grid {
@@ -473,7 +473,7 @@ body[data-screen="research"] #experience,
     gap: 24px;
     min-height: 0;
   }
-  #cover h1,
+  #shift h1,
   #reach h1,
   #reform h1 {
     font-size: clamp(58px, 12vw, 97px);

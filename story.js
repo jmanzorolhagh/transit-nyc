@@ -471,10 +471,11 @@
     if (document.body.dataset.screen === "research") return;
     const hash = location.hash.slice(1);
     const stage = hash === "beyond" ? "reach" : hash;
-    const next = ["riders", "reach", "reform"].includes(stage)
+    const next = ["shift", "riders", "reach", "reform"].includes(stage)
       ? stage
-      : "cover";
-    if (next === "cover") {
+      : "guide";
+    by("experience").dataset.case = next !== "guide";
+    if (next === "shift") {
       repeat();
       shift = 45;
     }
@@ -489,7 +490,7 @@
         ),
       );
     if (next === "reach") stats();
-    if (next === "cover") coverMap.size();
+    if (next === "shift") coverMap.size();
     if (next === "riders") {
       routeMap.size();
       update();
