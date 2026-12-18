@@ -1,245 +1,233 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Geography of Opportunity · TransitEquity NYC</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="story.css"><script defer src="data.js"></script><script defer src="streets.js"></script><script defer src="invitations.js"></script><script defer src="journeys.js"></script><script defer src="app.js"></script><script defer src="story.js"></script><script defer src="reform.js"></script><link rel="stylesheet" href="guide.css"><script defer src="opportunity.js"></script><script defer src="guide.js"></script></head>
-<body data-screen="story">
-<div id="experience">
-  <header class="experience-header">
-    <a class="identity" href="#cover"><span class="identity-mark" aria-hidden="true"><i></i><i></i></span>TransitEquity <strong>NYC</strong></a>
-    <nav class="case-navigation" aria-label="Fulton Street case study">
-      <a href="#riders">The commute</a><a href="#reach">Who makes it</a><a href="#reform">Change the route</a>
-    </nav>
-    <a class="research-link" href="#atlas">Research ↗</a>
-  </header>
-<main id="opportunityGuide">
-  <section id="cover" class="guide-screen guide-opening">
-    <div class="guide-copy">
-      <p class="guide-kicker">The Geography of Opportunity</p>
-      <h1>Same <em>45 minutes.</em><br>Unequal access.</h1>
-      <p class="guide-deck">In our model, Black New Yorkers can reach <strong id="heroGap"></strong> fewer jobs than white New Yorkers in the same transit trip window.</p>
-      <a class="guide-next" href="#geography">See where the gap shows up <span aria-hidden="true">→</span></a>
-    </div>
-    <figure class="city-board" aria-label="Relative job access in 45 minutes">
-      <div class="city-board-header"><span>New York City</span><span>45 minutes on transit and foot</span></div>
-      <div class="hero-bars" id="heroBars"></div>
-      <figcaption>White average = 100. The squares show relative job counts. The sets of reachable jobs can differ by where people live. <a href="#methods">Sources and methods ↗</a></figcaption>
-    </figure>
-  </section>
-  <section id="geography" class="guide-screen" hidden>
-    <div class="guide-copy">
-      <p class="guide-kicker">New York City</p>
-      <h1>Where the <em>jobs are.</em></h1>
-      <p id="geoCopy" class="guide-deck"></p>
-      <div class="guide-tabs" id="geoLayers" role="group" aria-label="Map layer">
-        <button data-layer="work">Job locations</button><button data-layer="rail">Subway</button><button data-layer="access">Jobs in reach</button><button data-layer="black">Black residents</button><button data-layer="low">Lowest access</button>
-      </div>
-      <label class="guide-field" for="geoPlace">Spotlight a neighborhood</label><select id="geoPlace"></select>
-      <p id="geoReadout" class="guide-readout" aria-live="polite"></p>
-      <a class="guide-next" href="#history">How did we get here? <span aria-hidden="true">→</span></a>
-    </div>
-    <figure class="guide-map">
-      <canvas id="geoMap" aria-label="Selected New York City map layer. Use the neighborhood selector to read a local estimate."></canvas>
-      <figcaption id="geoLegend"></figcaption>
-    </figure>
-  </section>
-  <section id="history" class="guide-screen" hidden>
-    <div class="guide-copy">
-      <p class="guide-kicker">Housing, jobs and transit</p>
-      <h1>The map <em>has a history.</em></h1>
-      <p class="guide-deck">Where people live, where jobs grow, and which routes get built can change on different timelines.</p>
-      <div class="guide-tabs" id="historyTopics" role="group" aria-label="Historical record">
-        <button data-history="housing">Housing</button><button data-history="jobs">Jobs</button><button data-history="utica">Utica Avenue</button>
-      </div>
-      <p class="guide-note">The historical records describe population, employment, and investment. Our transit access model uses current data.</p>
-      <a class="guide-next" href="#time">Try the same job target <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="guide-board history-board" id="historyBoard" aria-live="polite"></div>
-  </section>
-  <section id="time" class="guide-screen" hidden>
-    <div class="guide-copy">
-      <p class="guide-kicker">Time burden</p>
-      <h1>How many <em>minutes?</em></h1>
-      <p class="guide-deck">Set an opportunity target. Find the first modeled time when each group’s average reaches it.</p>
-      <label class="guide-field" for="jobTarget">Target <output id="jobTargetLabel"></output> jobs</label>
-      <input id="jobTarget" type="range" min="250000" max="3000000" step="50000" value="500000">
-      <label class="guide-field" for="curvePlace">Compare with a place</label><select id="curvePlace"></select>
-      <p class="guide-note">Times are measured in five-minute steps. The comparison uses group averages across five weekday departures.</p>
-      <a class="guide-next" href="#underserved">Look inside the averages <span aria-hidden="true">→</span></a>
-    </div>
-    <figure class="guide-board time-board">
-      <canvas id="curve" aria-label="Job access curves from 20 to 60 minutes. Text below gives each group’s first modeled time at the target."></canvas>
-      <figcaption id="crossings" aria-live="polite"></figcaption>
-      <a class="guide-link" href="opportunity.csv" download>Download the measured curves ↓</a>
-    </figure>
-  </section>
-  <section id="underserved" class="guide-screen" hidden>
-    <div class="guide-copy">
-      <p class="guide-kicker">Who is underserved?</p>
-      <h1>An average <em>hides a lot.</em></h1>
-      <p class="guide-deck">Compare the middle with the lower end of the distribution. Each group includes residents with very different access to work.</p>
-      <label class="guide-field" for="groupLens">Compare by</label>
-      <select id="groupLens"><option value="race">Race and ethnicity</option><option value="poverty">Poverty status</option><option value="income">Neighborhood income</option><option value="vehicle">Household vehicle access</option><option value="rail">Distance to rail</option><option value="borough">Borough</option><option value="earnings">Lower-wage jobs</option></select>
-      <p id="groupNote" class="guide-note"></p>
-      <a class="guide-next" href="#network">Test an investment in Brooklyn <span aria-hidden="true">→</span></a>
-    </div>
-    <div id="distributionBoard" class="guide-board" aria-live="polite"></div>
-  </section>
-  <section id="network" class="guide-screen" hidden>
-    <div class="guide-copy">
-      <p class="guide-kicker">Utica Avenue and the Interborough Express</p>
-      <h1>Change <em>the network.</em></h1>
-      <p class="guide-deck">Pick a neighborhood and a proposal. The map shows where more jobs would come within a 45-minute trip.</p>
-      <label class="guide-field" for="networkPlace">Neighborhood</label><select id="networkPlace"></select>
-      <div id="networkPlans" class="guide-tabs" role="group" aria-label="Network proposal"></div>
-      <p id="networkReadout" class="guide-readout" aria-live="polite"></p>
-      <a class="guide-link" href="#shift">Optional · Follow two trips to Fulton ↗</a>
-      <a class="guide-next" href="#invest">Decide who should benefit <span aria-hidden="true">→</span></a>
-    </div>
-    <figure class="guide-map">
-      <canvas id="networkMap" aria-label="Map of additional jobs in reach with a proposed transit network."></canvas>
-      <figcaption id="networkLegend"></figcaption>
-    </figure>
-  </section>
-  <section id="invest" class="guide-screen" hidden>
-    <div class="guide-copy">
-      <p class="guide-kicker">The budget decision</p>
-      <h1>What would <em>you fund?</em></h1>
-      <p class="guide-deck">Choose what the city should prioritize. Each goal ranks the same set of feasible networks.</p>
-      <label for="civicBudget" class="guide-field">Construction cap <output id="civicBudgetValue"></output></label>
-      <input type="range" min="0" max="22000" step="10" value="15790" id="civicBudget">
-      <button id="civicTradeoff" class="guide-button">Try the $21.33B cap</button>
-      <div class="guide-tabs objectives" role="group" aria-label="Investment priority">
-        <button data-aim="jobs_per_resident">More jobs overall</button><button data-aim="poor">Help people below poverty</button><button data-aim="closure">Narrow the Black–white gap</button><button data-aim="low_access">Help the lowest-access areas</button>
-      </div>
-      <p class="guide-note">Construction figures are rough cost proxies in 2027 dollars.</p>
-      <a class="guide-next" href="#remaining">See how much changes <span aria-hidden="true">→</span></a>
-    </div>
-    <div class="guide-board policy-board">
-      <div id="policyWinner" aria-live="polite"></div>
-      <details id="policyDetails"><summary>Compare objectives and feasible plans</summary><div id="policyTable"></div></details>
-      <details id="policySensitivity"><summary>What if service is slower?</summary><div id="sensitivityResult"></div></details>
-      <a id="openLab" class="guide-link" href="#budget">Open the full Budget Lab and map ↗</a>
-    </div>
-  </section>
-  <section id="remaining" class="guide-screen" hidden>
-    <div class="guide-copy">
-      <p class="guide-kicker">From evidence to action</p>
-      <h1>What <em>remains?</em></h1>
-      <p id="remainingText" class="guide-deck"></p>
-      <div id="remainingBar"></div>
-      <p class="guide-note">Where people can afford to live, where work is located, hiring, qualifications, fares, disability access, reliability, and work schedules all shape whether reachable jobs become real opportunities. Investment can also put displacement pressure on neighborhoods.</p>
-    </div>
-    <div class="guide-board action-board">
-      <h2>Take it to your neighborhood.</h2>
-      <p>Choose a place and print a briefing with a map, local access estimates, and modeled changes you can discuss at a public meeting.</p>
-      <p class="guide-note">The project draws on <a class="inline-source" href="https://doi.org/10.1080/10999940009362222">Manning Marable’s account of Black Studies</a>. It measures an inequality, examines how equal travel time can mask different access to work, and tests public choices that could narrow the gap.</p>
-      <label for="briefPlace" class="guide-field">Neighborhood</label><select id="briefPlace"></select>
-      <a id="guideProfile" class="guide-next" href="#profile">Open local briefing <span aria-hidden="true">→</span></a>
-      <div class="guide-resources"><a href="https://ibx.mta.info/get-involved/">IBX public engagement ↗</a><a href="https://communityprofiles.planning.nyc.gov/">Find your community district ↗</a><a href="#methods">Sources, limitations and data ↗</a></div>
-    </div>
-  </section>
-  <footer class="guide-footer">
-    <nav aria-label="Chapters"><a href="#cover">The gap</a><a href="#geography">Geography</a><a href="#history">History</a><a href="#time">Time</a><a href="#underserved">Who benefits</a><a href="#network">Network</a><a href="#invest">Budget</a><a href="#remaining">Take action</a></nav>
-  </footer>
-</main>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transit and Access to Jobs in New York City · TransitEquity NYC</title>
+<meta name="description" content="A 3D model of how many jobs New Yorkers can reach by public transit, and how that differs between Black and white residents.">
+<link rel="stylesheet" href="city.css">
+</head>
+<body data-step="intro">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="wash" aria-hidden="true"></div>
 
+<header class="top">
+  <a class="brand" href="#intro">TransitEquity NYC</a>
+  <a class="explore" href="methods.html">Sources and methods</a>
+</header>
 
-  <main id="shift" class="chapter" hidden>
-    <div class="cover-copy">
-      <p class="caption">Brooklyn to Lower Manhattan</p>
-      <h1>The <em>8:45</em> <br>shift.</h1>
-      <p class="lede">Maya and Leo leave home at eight. They work at the same station. Only one clocks in on time.</p>
-      <a class="button primary" href="#riders">Follow their commute <span aria-hidden="true">→</span></a>
+<nav class="dots" aria-label="Sections">
+  <a href="#intro" title="Introduction"></a><a href="#work" title="Where jobs are located"></a><a href="#doors" title="Two homes in southern Brooklyn"></a><a href="#race" title="Leaving at 8:00 a.m."></a><a href="#why" title="Why the difference"></a><a href="#city" title="Access across the city"></a><a href="#gap" title="Average access by race"></a><a href="#time" title="The time it takes"></a><a href="#income" title="Race and income"></a><a href="#housing" title="Where people live"></a><a href="#history" title="Utica Avenue"></a><a href="#build" title="Three proposals"></a><a href="#plans" title="Comparing plans"></a><a href="#local" title="Your neighborhood"></a><a href="#end" title="What this suggests"></a>
+</nav>
+
+<div class="labels" aria-hidden="true">
+  <span class="tag" data-tag="flatlands"><i class="f"></i>Flatlands</span>
+  <span class="tag" data-tag="homecrest"><i class="h"></i>Homecrest</span>
+  <span class="tag" data-tag="fulton">Fulton St</span>
+  <span class="tag" data-tag="midtown">Midtown Manhattan</span>
+  <span class="tag" data-tag="station">Nearest subway, 2.2 km</span>
+  <span class="tag" data-tag="kingshwy">Kings Hwy station, 237 m</span>
+  <span class="tag" data-tag="utica">Planned Utica Avenue line</span>
+  <span class="tag" data-tag="ibx">Interborough Express</span>
+  <span class="tag" data-tag="local"></span>
+</div>
+
+<aside id="hud" aria-hidden="true">
+  <div class="hud-clock" id="hudClock">8:00</div>
+  <div class="hud-row h"><i></i><span>Homecrest</span><b id="hudH">0</b><small id="hudHNote"></small></div>
+  <div class="hud-row f"><i></i><span>Flatlands</span><b id="hudF">0</b><small id="hudFNote"></small></div>
+  <p class="hud-unit">Jobs within reach</p>
+</aside>
+
+<main>
+  <section class="step step-cover" id="intro" data-step="intro">
+    <div class="card cover">
+      <p class="kicker">TransitEquity NYC</p>
+      <h1>Transit and access to jobs in New York City</h1>
+      <p class="deck">This model estimates how many jobs residents of each neighborhood can reach by public transit, using real bus and subway schedules. It follows two homes in Brooklyn, then looks at the whole city.</p>
+      <p class="cue">Scroll to begin<span class="drag-hint">. Drag the model to rotate it.</span></p>
     </div>
-    <figure class="cover-map map-board">
-      <canvas id="coverMap" aria-label="Maya’s route runs from Flatlands to Fulton Street. Leo’s runs from Homecrest to Fulton Street."></canvas>
-      <figcaption><span><i class="dot maya"></i>Maya · Flatlands</span><span><i class="dot leo"></i>Leo · Homecrest</span></figcaption>
-    </figure>
-  </main>
+  </section>
 
-  <main id="riders" class="chapter" hidden>
-    <div class="ride-grid">
-      <div class="ride-copy">
-        <p class="caption">8:45 AM shift · Fulton Street</p>
-        <h1 id="beatTitle" tabindex="-1">Out the door.</h1>
-        <p id="beatBody">Maya heads to the bus in Flatlands. Leo walks to the B train in Homecrest.</p>
-        <div id="rideFork" hidden>
-          <button id="board" class="button primary">Catch the 5 →</button>
-          <button id="miss" class="button secondary">Miss the train</button>
-        </div>
-        <a id="nextChapter" class="button primary" href="#reach" hidden>Who else makes it? <span aria-hidden="true">→</span></a>
-        <div class="ride-status">
-          <div><i class="dot maya"></i><span>Maya<small id="mayaStatus">Flatlands</small></span></div>
-          <div><i class="dot leo"></i><span>Leo<small id="leoStatus">Homecrest</small></span></div>
-        </div>
+  <section class="step" id="work" data-step="work">
+    <div class="card">
+      <h2>Where jobs are located</h2>
+      <p>Each block in the model is a 400-meter square of the city, raised in proportion to the number of jobs located there. The city has about <span data-n="jobs"></span> million jobs. The tallest blocks are in Manhattan.</p>
+    </div>
+  </section>
+
+  <section class="step" id="doors" data-step="doors">
+    <div class="card">
+      <h2>Two homes in southern Brooklyn</h2>
+      <p>These two homes are each about 12 km from Fulton Street in Lower Manhattan. In this part of <span class="who f">Flatlands</span>, <span data-n="fBlack"></span> of residents are Black. In this part of <span class="who h">Homecrest</span>, <span data-n="hWhite"></span> are white.</p>
+      <p class="ask">If a resident of each leaves home at 8:00 a.m., which can reach more jobs within 45 minutes?</p>
+      <div class="choices" role="group" aria-label="Your answer">
+        <button data-guess="flatlands" aria-pressed="false"><i class="f"></i>Flatlands</button>
+        <button data-guess="homecrest" aria-pressed="false"><i class="h"></i>Homecrest</button>
+        <button data-guess="same" aria-pressed="false">About the same</button>
       </div>
-      <figure class="map-board ride-map">
-        <canvas id="rideMap" aria-label="Animated map of Maya and Leo’s scheduled routes to work."></canvas>
-        <figcaption><span>Modeled weekday service</span><span>© OpenStreetMap contributors</span></figcaption>
+      <p class="note" id="guessNote">Choose an answer, or keep scrolling.</p>
+    </div>
+  </section>
+
+  <section class="step step-race" id="race" data-step="race">
+    <div data-minute="0" class="card beat">
+      <h2>Leaving at 8:00 a.m.</h2>
+      <p>As you scroll, the clock advances. A block changes color once its jobs can be reached: <span class="who h">blue</span> from Homecrest, <span class="who f">orange</span> from Flatlands, and gray from both.</p>
+    </div>
+    <div data-minute="6" class="card beat small">
+      <p class="time">8:06</p>
+      <p>The Homecrest resident is on the Kings Highway subway platform, a short walk from home. The Flatlands resident is on the first of two buses.</p>
+    </div>
+    <div data-minute="26" class="card beat small">
+      <p class="time">8:26</p>
+      <p>After two buses, the Flatlands resident reaches the nearest subway station, Flatbush Av–Brooklyn College. The Homecrest resident is changing trains at Atlantic Avenue.</p>
+    </div>
+    <div data-minute="39" class="card beat small">
+      <p class="time">8:39</p>
+      <p>The Homecrest resident arrives at Fulton Street.</p>
+    </div>
+    <div data-minute="45" class="card beat result">
+      <p class="time">8:45</p>
+      <div class="versus">
+        <div class="h"><b data-n="h45"></b><span>jobs within reach from Homecrest</span></div>
+        <div class="f"><b data-n="f45"></b><span>jobs within reach from Flatlands</span></div>
+      </div>
+      <p>From the same distance, the Homecrest home can reach about <span data-n="ratio"></span> times as many jobs. The Flatlands resident arrives at Fulton Street at <span data-n="fArrive"></span>.</p>
+      <p class="note" id="guessResult"></p>
+    </div>
+  </section>
+
+  <section class="step" id="why" data-step="why">
+    <div class="card">
+      <h2>Why the difference</h2>
+      <p>The distance is similar, but access to the subway is not. Homecrest is 237 m from the Kings Highway station on the B and Q lines. The nearest station to the Flatlands home is 2.2 km away, so the trip begins with a bus and a transfer.</p>
+    </div>
+  </section>
+
+  <section class="step" id="city" data-step="city">
+    <div class="card">
+      <h2>Access across the city</h2>
+      <p>Each column is a small neighborhood of a few thousand people. Its height shows how many jobs its residents can reach by transit within 45 minutes. Its color shows the share of residents who are Black.</p>
+      <div class="legend" aria-hidden="true"><span>0% Black</span><i></i><span>100%</span></div>
+    </div>
+  </section>
+
+  <section class="step" id="gap" data-step="gap">
+    <div class="card">
+      <h2>Average access by race</h2>
+      <div class="versus stacked">
+        <div class="w"><b data-n="white"></b><span>jobs within 45 minutes for the average white New Yorker</span></div>
+        <div class="b"><b data-n="black"></b><span>jobs within 45 minutes for the average Black New Yorker</span></div>
+      </div>
+      <p>On average, Black New Yorkers can reach <span data-n="gapPct"></span> fewer jobs by transit within 45 minutes than white New Yorkers.</p>
+      <p class="note">Population-weighted averages across five departures between 7:30 and 8:30 a.m., by walking, bus, subway and Staten Island Railway.</p>
+    </div>
+  </section>
+
+  <section class="step" id="time" data-step="time">
+    <div class="card wide">
+      <h2>The time it takes</h2>
+      <p>Another way to see the gap is in minutes. To reach half a million jobs, the average white New Yorker needs about <span data-n="tWhite"></span> minutes. The average Black New Yorker needs about <span data-n="tBlack"></span>, roughly <span data-n="tDiff"></span> minutes more.</p>
+      <figure class="chart">
+        <div class="key"><span class="k white">White New Yorkers</span><span class="k black">Black New Yorkers</span><span class="k thr">500,000 jobs</span></div>
+        <svg id="timeChart" viewBox="0 0 360 230" role="img" aria-label="Average jobs within reach by travel time, from 20 to 60 minutes, for white and Black New Yorkers"></svg>
+        <figcaption>Average jobs within reach by travel time.</figcaption>
       </figure>
     </div>
-    <div class="transport">
-      <button id="play" class="play" type="button" aria-label="Play">▶</button>
-      <output id="clock" for="scrub">8:00:00</output>
-      <div class="timeline">
-        <input id="scrub" type="range" min="0" max="3870" value="0" step="1" aria-label="Time since departure">
-        <div class="time-labels"><span>8:00</span><span class="shift-mark">8:45 shift</span><span id="timelineEnd">8:57:30</span></div>
-      </div>
-      <button id="restart" class="replay" aria-label="Restart the commute" title="Restart">↺</button>
-    </div>
-  </main>
+  </section>
 
-  <main id="reach" class="chapter" hidden>
-    <div class="reach-copy">
-      <p class="caption">Beyond two commutes</p>
-      <h1>Who can <br><em>clock in?</em></h1>
-      <p class="lede">Move the shift. See who could reach Fulton on time if everyone left at 8 AM.</p>
-      <div id="shiftOptions" class="choices" role="group" aria-label="Shift start"><button data-shift="30">8:30</button><button data-shift="45">8:45</button><button data-shift="60">9:00</button></div>
-      <p id="reachNote" aria-live="polite"></p>
-      <a class="button primary" href="#reform">Change the route <span aria-hidden="true">→</span></a>
+  <section class="step" id="income" data-step="income">
+    <div class="card wide">
+      <h2>Race and income</h2>
+      <p>The columns are now colored by neighborhood income, from <span class="swatch low"></span> lower to <span class="swatch high"></span> higher. In every income group, Black residents can reach fewer jobs than white residents.</p>
+      <figure class="chart">
+        <div class="key"><span class="k white">White residents</span><span class="k black">Black residents</span></div>
+        <svg id="incomeChart" viewBox="0 0 360 186" role="img" aria-label="Jobs within 45 minutes for Black and white residents, by neighborhood median household income"></svg>
+        <figcaption>Jobs within 45 minutes, by the neighborhood’s median household income.</figcaption>
+      </figure>
+      <p>Black New Yorkers in neighborhoods with median household incomes over $100,000 reach fewer jobs (<span data-n="iBlackHigh"></span>) than white New Yorkers in neighborhoods under $50,000 (<span data-n="iWhiteLow"></span>).</p>
+      <p class="note">Residents below the poverty line reach about as many jobs as those above it. Among neighborhoods with similar income, poverty, car ownership, density, borough and distance to a station, each 10 points of Black share is still linked to about <span data-n="regPer10"></span> fewer reachable jobs.</p>
     </div>
-    <section class="reach-board" aria-label="Brooklyn residents who could reach Fulton by the shift">
-      <div class="board-head"><h2>At work by <output id="reachClock"></output></h2><span>Each square represents 1%</span></div>
-      <div class="people"><div class="population-head"><span>Black Brooklyn residents</span><strong id="blackShare"></strong></div><div id="blackDots" class="people-grid" aria-hidden="true"></div></div>
-      <div class="people"><div class="population-head"><span>White Brooklyn residents</span><strong id="whiteShare"></strong></div><div id="whiteDots" class="people-grid" aria-hidden="true"></div></div>
-      <div class="data-links"><a class="source-link" href="#methods">Methods ↗</a><a class="source-link" href="invitations.csv" download>Download reach estimates ↓</a></div>
-    </section>
-  </main>
+  </section>
 
-  <main id="reform" class="chapter" hidden>
-    <div class="reform-copy">
-      <p class="caption">Utica Avenue · <span id="reformShift"></span> shift</p>
-      <h1>Change <br><em>the route.</em></h1>
-      <p class="lede">Follow Maya from Avenue N. See where each plan takes her.</p>
-      <div id="models" class="choices" role="group" aria-label="Service on Utica Avenue">
-        <button data-model="base">Today</button><button data-model="A">Rapid bus</button><button data-model="C">Bus + rail</button><button data-model="B">Full subway</button>
-      </div>
-      <div id="reformResult" aria-live="polite"><p id="reformTime"></p><p id="reformAccess"></p></div>
-      <a id="fundPlan" class="text-link" href="#budget">Open Budget lab ↗</a>
+  <section class="step" id="housing" data-step="housing">
+    <div class="card">
+      <h2>Where people live</h2>
+      <p>Access depends on location, so the geography of segregation becomes a gap in access. In the 1930s, federal mortgage-risk maps penalized neighborhoods with Black residents. Change since then has been slow: the share of New York neighborhoods the NYU Furman Center counted as racially integrated rose from 22% in 1990 to 28% in 2010, and CUNY researchers found that 85% of populated city blocks kept the same largest racial or ethnic group from 2000 to 2010.</p>
+      <p class="sources"><a href="https://dsl.richmond.edu/panorama/redlining/introduction">Mapping Inequality</a> · <a href="https://www.furmancenter.org/publication/the-changing-racial-and-ethnic-makeup-of-nyc-neighborhoods/">NYU Furman Center</a> · <a href="https://www.gc.cuny.edu/center-urban-research/research-projects/end-segregation-hardly">CUNY Center for Urban Research</a></p>
+      <div class="legend" aria-hidden="true"><span>0% Black</span><i></i><span>100%</span></div>
     </div>
-    <figure class="cutaway">
-      <div class="cutaway-head"><span>Avenue N to Fulton Street</span><span>8 AM trip · Schematic</span></div>
-      <canvas id="street3d" tabindex="0" aria-label="Illustrated route through the Utica Avenue street section. Drag or use arrow keys to turn."></canvas>
-      <figcaption><span id="streetCaption" aria-live="polite"></span><button id="frontView">Reset view</button></figcaption>
-    </figure>
-    <nav class="research-path" aria-label="Explore the research"><a href="#atlas">Atlas</a><a href="#gaps">Disparities</a><a href="#projects">Projects</a><a href="#utica">Utica Avenue</a><a href="#profile">Local profile</a><a href="#methods">Methods</a><a href="journeys.csv" download>Download trips ↓</a></nav>
-  </main>
-</div>
-<div id="research">
-<header>
-<a class="brand identity" href="#cover" title="Back to the story"><span class="identity-mark" aria-hidden="true"><i></i><i></i></span>TransitEquity <strong>NYC</strong></a>
-<nav aria-label="Research views"><a href="#riders">Commute</a><a href="#reach">Who makes it</a><a href="#reform">Reform</a><a href="#atlas">Atlas</a><a href="#gaps">Disparities</a><a href="#projects">Projects</a><a href="#budget">Budget lab</a><a href="#utica">Utica Avenue</a><a href="#profile">Local profile</a></nav>
-<a href="#methods" class="methods">Methods <span>↗</span></a></header>
-<main>
-<section id="panel" aria-label="Results and controls"></section>
-<section id="map" aria-label="Interactive map">
-<canvas id="canvas" aria-label="Map of reachable jobs by NYC census tract. Use neighborhood search or the profile selector for a text alternative."></canvas>
-<div class="toolbar"><div class="search"><svg viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" aria-label="Find a neighborhood or tract" placeholder="Find a neighborhood" autocomplete="off"><div id="results"></div></div>
-<button id="lines" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" stroke="currentColor" stroke-width="1.9" fill="none"><rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 11h14M8 19l-3 3m11-3 3 3M8 15h2m4 0h2M8 6h8"/></svg>Subway<span></span></button></div>
-<div id="bubble"></div><div id="hover"></div>
-<div class="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" title="Fit all five boroughs" aria-label="Fit all five boroughs"><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button></div>
-<div id="legend"></div><div id="credit">NYC Planning · U.S. Census · MTA · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div>
-</section>
-</main><div id="print"></div>
-</div>
-</body></html>
+  </section>
+
+  <section class="step" id="history" data-step="history">
+    <div class="card">
+      <h2>Utica Avenue</h2>
+      <p>A subway extension under Utica Avenue was designed in the 1960s but never built. The corridor received Select Bus Service in 2016. The MTA’s study of the corridor describes the difficulty riders face transferring from bus to subway.</p>
+      <p class="sources"><a href="https://www.mta.info/document/16101#page=4">MTA Utica Avenue Transit Improvements Study</a></p>
+    </div>
+  </section>
+
+  <section class="step" id="build" data-step="build">
+    <div class="card">
+      <h2>Three proposals for Utica Avenue</h2>
+      <p>The MTA evaluated three options for the corridor. Select one to see how the Flatlands morning changes in the model.</p>
+      <div class="plans" role="group" aria-label="Utica Avenue options">
+        <button data-plan="A" aria-pressed="false"><b>Rapid bus</b><span>$0.3 billion</span></button>
+        <button data-plan="C" aria-pressed="false"><b>Subway to Church Ave and rapid bus</b><span>$6.9 billion</span></button>
+        <button data-plan="B" aria-pressed="false"><b>Subway to Kings Plaza</b><span>$15.8 billion</span></button>
+      </div>
+      <p class="result" id="planResult" aria-live="polite"></p>
+      <button class="replay" id="planReplay" hidden>Replay the morning</button>
+      <p class="note">Modeled estimates. Costs are the MTA study’s capital estimates.</p>
+    </div>
+  </section>
+
+  <section class="step" id="plans" data-step="plans">
+    <div class="card wide">
+      <h2>Comparing plans</h2>
+      <p>The Utica options can be combined with the proposed Interborough Express, a light-rail line between Brooklyn and Queens. Each point is a plan, placed by its cost and by how much it narrows the citywide gap between Black and white New Yorkers. Select a point to show it on the model. Orange columns are neighborhoods whose access rises by more than 8%.</p>
+      <figure class="chart">
+        <svg id="plansChart" viewBox="0 0 360 240" role="group" aria-label="Plans by capital cost and share of the citywide gap narrowed"></svg>
+        <figcaption>Share of the citywide gap narrowed, by capital cost.</figcaption>
+      </figure>
+      <p class="result" id="plansResult" aria-live="polite"></p>
+      <p class="note">Even the largest combination narrows the gap by about 4%. A project can change access a great deal for nearby neighborhoods while changing the citywide gap only a little.</p>
+    </div>
+  </section>
+
+  <section class="step" id="local" data-step="local">
+    <div class="card">
+      <h2>Your neighborhood</h2>
+      <p>Find a neighborhood to see how much of the city its residents can reach.</p>
+      <form id="localForm" class="search" autocomplete="off">
+        <label class="sr" for="localInput">Neighborhood</label>
+        <input id="localInput" list="ntaList" placeholder="Type a neighborhood" enterkeyhint="search">
+        <button type="submit">Show</button>
+        <datalist id="ntaList"></datalist>
+      </form>
+      <p class="picks" id="localPicks"><span>Majority-Black neighborhoods with the least access:</span></p>
+      <p class="result" id="localResult" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="step step-end" id="end" data-step="end">
+    <div class="card">
+      <h2>What this suggests</h2>
+      <p>The gap measured here follows from where people live, where jobs are located and where rail service runs. Each of those reflects past decisions about housing and transit investment, and the gap holds even between neighborhoods with similar incomes.</p>
+      <p>Transit proposals are usually compared by ridership, cost and travel time. This model adds a further measure: how much a project narrows the difference in job access between Black and white New Yorkers. That measure can be part of public review of the next transit plans.</p>
+      <div class="links">
+        <a class="primary" href="https://ibx.mta.info/get-involved/">Interborough Express public engagement</a>
+        <a href="https://communityprofiles.planning.nyc.gov/">Find your community district</a>
+        <a href="methods.html">Sources and methods</a>
+      </div>
+      <p class="credit">Data: MTA bus and subway timetables (Dec. 9, 2026), Census ACS 2019–23, LEHD LODES 2023 workplace jobs, OpenStreetMap. The two trips are modeled from timetables and are not personal accounts. © OpenStreetMap contributors.</p>
+    </div>
+  </section>
+</main>
+
+<noscript><p class="fallback">This page needs JavaScript. <a href="methods.html">Sources and methods</a> are available without it.</p></noscript>
+<script src="city-data.js"></script>
+<script src="city.js"></script>
+</body>
+</html>

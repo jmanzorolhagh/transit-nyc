@@ -1,0 +1,29 @@
+@font-face { font-family: DM; src: url(fonts/dm-sans.woff2); font-weight: 100 1000; }
+@font-face { font-family: News; src: url(fonts/newsreader.woff2); font-weight: 200 800; }
+
+:root { --paper: #ebe5da; --ink: #24221e; --muted: #6c665b; --line: #d6cdbd; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 DM, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+em, i { font-style: normal; }
+a { color: inherit; text-underline-offset: 2px; }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 22px clamp(20px, 4vw, 48px); }
+.top a { text-decoration: none; }
+.brand { font-weight: 600; font-size: 15px; }
+.back { font-size: 14px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fbf9f5; }
+main { max-width: 760px; margin: 0 auto 80px; padding: 40px clamp(20px, 5vw, 56px) 56px; background: #fbf9f5; border: 1px solid var(--line); border-radius: 6px; }
+h1, h2, h3 { font-family: News, Georgia, serif; font-weight: 500; line-height: 1.15; }
+h1 { font-size: clamp(34px, 4vw, 46px); margin: 0 0 20px; }
+h2 { font-size: 26px; margin: 40px 0 12px; }
+h3 { font-size: 20px; margin: 28px 0 8px; }
+.doc h1 { font-size: 30px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+ul { padding-left: 20px; }
+li { margin: 6px 0; }
+.downloads { list-style: none; padding: 0; }
+.downloads li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 8px 0; border-bottom: 1px solid #e6dfd2; margin: 0; }
+.downloads span { color: var(--muted); font-size: 14px; }
+.research { color: var(--muted); font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 14px 0; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e6dfd2; vertical-align: top; }
+th { font-weight: 600; }
+code { font-size: 13px; background: #efe9de; padding: 1px 4px; border-radius: 3px; }
+@media (max-width: 600px) { .downloads li { grid-template-columns: 1fr; gap: 2px; } }

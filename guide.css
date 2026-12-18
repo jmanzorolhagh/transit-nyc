@@ -439,3 +439,6 @@
 }
 
 #experience a.inline-source { text-decoration: underline; text-underline-offset: 3px; }
+
+.header-links { display: flex; gap: 14px; align-items: center; }
+@media (max-width: 760px) { .header-links { gap: 8px; } }
